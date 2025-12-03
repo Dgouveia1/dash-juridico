@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Judit - Monitoramento Jurídico Inteligente</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/views.css">
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">J</div>
+                    <span class="logo-text">JUDIT</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="#dashboard" class="nav-item active" data-view="dashboard">
+                    <i class="ph ph-squares-four"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#processes" class="nav-item" data-view="processes">
+                    <i class="ph ph-gavel"></i>
+                    <span>Processos</span>
+                </a>
+                <a href="#monitor" class="nav-item" data-view="monitor">
+                    <i class="ph ph-radar"></i>
+                    <span>Monitoramento</span>
+                </a>
+                <a href="#documents" class="nav-item" data-view="documents">
+                    <i class="ph ph-files"></i>
+                    <span>Documentos</span>
+                </a>
+                <a href="#team" class="nav-item" data-view="team">
+                    <i class="ph ph-users"></i>
+                    <span>Equipe</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="#settings" class="nav-item" data-view="settings">
+                    <i class="ph ph-gear"></i>
+                    <span>Configurações</span>
+                </a>
+                <div class="user-profile">
+                    <img src="https://ui-avatars.com/api/?name=Dr+Silva&background=3b82f6&color=fff" alt="User"
+                        class="avatar">
+                    <div class="user-info">
+                        <span class="user-name">Dr. Silva</span>
+                        <span class="user-role">Sócio Senior</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="header-search">
+                    <i class="ph ph-magnifying-glass"></i>
+                    <input type="text" placeholder="Buscar processos, clientes ou documentos...">
+                </div>
+
+                <div class="header-actions">
+                    <button class="icon-btn">
+                        <i class="ph ph-bell"></i>
+                        <span class="badge">3</span>
+                    </button>
+                    <button class="btn-primary" id="btn-new-process">
+                        <i class="ph ph-plus"></i>
+                        <span>Novo Processo</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- View Container -->
+            <div id="view-container" class="view-container">
+                <!-- Content will be injected here by JS -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Process Modal -->
+    <div id="modal-add-process" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title">Novo Monitoramento</div>
+                <i class="ph ph-x modal-close" id="btn-close-modal"></i>
+            </div>
+            <div class="modal-body">
+                <form id="form-add-process">
+                    <div class="form-group">
+                        <label class="form-label">Tipo de Busca</label>
+                        <select class="form-select" name="search_type">
+                            <option value="lawsuit_cnj">Número do Processo (CNJ)</option>
+                            <option value="cpf">CPF</option>
+                            <option value="cnpj">CNPJ</option>
+                            <option value="oab">OAB</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Número / Chave de Busca</label>
+                        <input type="text" class="form-input" name="search_key"
+                            placeholder="Ex: 0000000-00.0000.0.00.0000" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Recorrência (dias)</label>
+                        <select class="form-select" name="recurrence">
+                            <option value="1">Diário (1 dia)</option>
+                            <option value="7">Semanal (7 dias)</option>
+                            <option value="30">Mensal (30 dias)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Notificar Emails (separar por vírgula)</label>
+                        <input type="text" class="form-input" name="emails" placeholder="email@exemplo.com">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Tags</label>
+                        <input type="text" class="form-input" name="tags" placeholder="Ex: Cliente X, Urgente">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="btn-cancel-modal">Cancelar</button>
+                <button class="btn-primary" id="btn-save-process">
+                    <i class="ph ph-check"></i>
+                    <span>Iniciar Monitoramento</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    </div>
+    </div>
+
+    <!-- Process Details Modal -->
+    <div id="modal-process-details" class="modal-overlay">
+        <div class="modal" style="max-width: 900px;"> <!-- Wider modal for details -->
+            <div class="modal-header">
+                <div class="modal-title">Detalhes do Processo</div>
+                <i class="ph ph-x modal-close" id="btn-close-details"></i>
+            </div>
+            <div class="modal-body" id="process-details-content">
+                <!-- Content injected by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="js/main.js"></script>
+</body>
+
+</html>
